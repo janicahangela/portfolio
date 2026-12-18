@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Janicah — Portfolio, Vol. XVII</title>
+<meta name="description" content="Janicah: seventeen, equal parts sugar and sarcasm. Piano, surfing, thrifting, skateboarding, cooking, baking, and games with excellent taste.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231D1412'/%3E%3Ccircle cx='32' cy='32' r='25' fill='none' stroke='%233B2A25' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%233B2A25' stroke-width='1.2'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%234A342D' stroke-width='1'/%3E%3Ccircle cx='32' cy='32' r='12.5' fill='%236E1F2E'/%3E%3Ccircle cx='32' cy='32' r='9.6' fill='none' stroke='%239C3B4E' stroke-width='.9'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%23FBF6EE'/%3E%3Ccircle cx='32' cy='32' r='1.1' fill='%234A1220'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#7A1B2E;
+    --wine-deep:#4A1220;
+    --rose:#A63348;
+    --blush:#D9A3AC;
+    --cream:#FFFFFF;
+    --beige:#F2F6F8;
+    --sand:#E4EBEF;
+    --taupe:#6B7A83;
+    --ink:#1E2A30;
+    --brass:#B08D57;
+    --pine:#122A24;
+    --pine-deep:#0C1F1A;
+    --line:rgba(74,18,32,.14);
+    --card:rgba(255,255,255,.86);
+    --serif:'Cormorant Garamond',Georgia,serif;
+    --script:'Pinyon Script','Cormorant Garamond',cursive;
+    --sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    font-weight:400;
+    color:var(--ink);
+    background:#F1F6F9;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  ::selection{background:var(--wine);color:var(--cream)}
+
+  /* ---------- Living winter garden background ---------- */
+  .garden-bg{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#dbe6ee}
+  .garden-bg img{
+    width:100%;height:100%;object-fit:cover;object-position:center 48%;
+    animation:drift 48s ease-in-out infinite alternate;
+    transform-origin:center;
+  }
+  @keyframes drift{
+    0%{transform:scale(1.06) translate3d(0,0,0)}
+    100%{transform:scale(1.16) translate3d(-1.6%,-1.2%,0)}
+  }
+  .garden-veil{
+    position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.36), rgba(255,255,255,0) 62%),
+      linear-gradient(180deg, rgba(255,255,255,.34) 0%, rgba(250,252,254,.5) 40%, rgba(242,247,251,.82) 78%, rgba(237,244,249,.95) 100%);
+  }
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:fixed;top:0;left:0;right:0;z-index:20;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px clamp(20px,4vw,54px);
+    transition:background .35s ease, box-shadow .35s ease, padding .35s ease;
+  }
+  .site-header.scrolled{
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    box-shadow:0 1px 0 var(--line), 0 12px 34px rgba(18,42,36,.08);
+    padding-top:12px;padding-bottom:12px;
+  }
+  .brand{display:flex;align-items:center;gap:18px;text-decoration:none}
+  .monogram{
+    width:46px;height:46px;border-radius:50%;
+    display:grid;place-items:center;
+    background:var(--wine);color:var(--cream);
+    font-family:var(--script);font-size:1.95rem;font-weight:400;line-height:1;
+    box-shadow:0 6px 16px rgba(74,18,32,.26), inset 0 0 0 2px rgba(255,255,255,.25);
+    padding-bottom:5px;
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1}
+  .brand-text b{font-family:var(--script);font-weight:400;font-size:1.8rem;letter-spacing:0;color:var(--wine-deep);line-height:1.05;padding:0 4px 0 5px}
+  .brand-text small{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--taupe);margin-top:2px}
+  .nav{display:flex;align-items:center;gap:clamp(18px,2.6vw,38px)}
+  .nav a.nav-link{
+    text-decoration:none;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--ink);font-weight:500;position:relative;padding:6px 0;
+  }
+  .nav a.nav-link::after{
+    content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;
+    background:var(--wine);transform:scaleX(0);transform-origin:right;transition:transform .35s ease;
+  }
+  .nav a.nav-link:hover::after{transform:scaleX(1);transform-origin:left}
+  .nav .nav-cta{
+    text-decoration:none;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;
+    padding:11px 22px;border:1px solid var(--wine);color:var(--wine-deep);border-radius:2px;
+    transition:background .3s ease,color .3s ease;
+  }
+  .nav .nav-cta:hover{background:var(--wine);color:var(--cream)}
+
+  /* ---------- Layout primitives ---------- */
+  .wrap{width:min(1160px,100% - 44px);margin-inline:auto}
+  section{position:relative;z-index:2;scroll-margin-top:80px}
+  .eyebrow{
+    font-size:.68rem;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:var(--wine);
+    display:inline-flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--wine);opacity:.6}
+  .section-head{margin-bottom:clamp(36px,4.6vw,58px);max-width:760px}
+  .section-head h2{
+    font-family:var(--script);font-weight:400;font-size:clamp(3rem,6.6vw,5rem);
+    line-height:1.06;margin:10px 0 10px;color:var(--wine-deep);letter-spacing:0;
+  }
+  .section-head h2 em{font-style:normal;color:var(--wine);font-weight:400}
+  .section-head p{color:var(--taupe);max-width:56ch;font-weight:300;font-size:1.02rem;margin:0}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:130px 22px 90px;
+  }
+  .hero-inner{max-width:900px;position:relative;z-index:2}
+  .hero .eyebrow{justify-content:center;color:var(--wine-deep);background:rgba(255,255,255,.68);padding:9px 20px;border:1px solid rgba(122,27,46,.22);border-radius:100px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .hero .eyebrow::before,.hero .eyebrow::after{content:"";width:22px;height:1px;background:var(--wine);opacity:.5}
+  .hero-name{
+    font-family:var(--script);font-weight:400;
+    font-size:clamp(6.4rem,20vw,14rem);
+    line-height:.92;letter-spacing:0;margin:12px 0 8px;
+    color:var(--wine-deep);
+    text-shadow:0 2px 0 rgba(255,255,255,.7), 0 22px 60px rgba(255,255,255,.9);
+    position:relative;
+  }
+  .hero-name .flourish{
+    display:inline-block;font-style:normal;font-weight:400;color:var(--rose);
+    font-size:.5em;vertical-align:middle;margin-left:.02em;transform:translateY(-.06em);
+  }
+  .hero-sub{
+    font-family:var(--script);font-style:normal;font-weight:400;
+    font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.12;color:var(--wine);margin:0 0 12px;
+  }
+  .hero-tag{
+    max-width:600px;margin:0 auto 34px;color:var(--ink);font-weight:300;
+    font-size:clamp(.98rem,1.5vw,1.08rem);line-height:1.75;
+    background:rgba(255,255,255,.64);padding:14px 22px;border-radius:4px;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;text-decoration:none;cursor:pointer;
+    font-family:var(--sans);font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;
+    padding:16px 32px;border-radius:2px;border:1px solid var(--wine);
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+  }
+  .btn-solid{background:var(--wine);color:var(--cream);box-shadow:0 14px 30px rgba(74,18,32,.25)}
+  .btn-solid:hover{background:var(--wine-deep);transform:translateY(-2px);box-shadow:0 18px 38px rgba(74,18,32,.32)}
+  .btn-ghost{background:rgba(255,255,255,.72);color:var(--wine-deep);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:var(--cream);transform:translateY(-2px)}
+  .hero-note{
+    margin-top:34px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .hero-note .dot{width:7px;height:7px;border-radius:50%;background:var(--rose);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(156,59,78,.45)}50%{box-shadow:0 0 0 9px rgba(156,59,78,0)}}
+
+  .rose-btn{
+    position:absolute;border:0;background:none;padding:0;cursor:pointer;z-index:3;
+    filter:drop-shadow(0 14px 18px rgba(42,30,27,.28));
+    transition:transform .4s cubic-bezier(.2,.8,.2,1);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .rose-btn:hover{transform:rotate(-4deg) scale(1.06)}
+  .rose-btn svg{width:100%;height:auto;display:block;overflow:visible}
+  .rose-a{width:clamp(96px,12vw,168px);left:clamp(8px,4vw,70px);bottom:clamp(22px,6vh,70px)}
+  .rose-b{width:clamp(76px,9vw,128px);right:clamp(10px,5vw,84px);bottom:clamp(60px,13vh,140px);transform:scaleX(-1)}
+  .rose-b:hover{transform:scaleX(-1) rotate(-4deg) scale(1.06)}
+  @media (max-width:640px){.rose-a{bottom:14px;left:6px;opacity:.9}.rose-b{display:none}}
+
+  /* ---------- Ribbon ---------- */
+  .ribbon{
+    background:var(--pine);color:var(--cream);overflow:hidden;
+    padding:13px 0;position:relative;z-index:3;
+    border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);
+  }
+  .ribbon-track{display:flex;width:max-content;animation:marquee 38s linear infinite}
+  .ribbon-track span{
+    font-family:var(--script);font-style:normal;font-weight:400;font-size:1.75rem;line-height:1.2;
+    white-space:nowrap;padding:0 22px 0 26px;opacity:.95;letter-spacing:0;
+  }
+  .ribbon-track span i{font-style:normal;color:var(--brass);margin-right:22px;font-size:.9rem;vertical-align:middle}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ---------- Content sections over the winter garden ---------- */
+  .about,.games,.hobbies,.music{
+    background:linear-gradient(180deg,rgba(255,255,255,.84) 0%,rgba(244,249,252,.91) 100%);
+    border-top:1px solid rgba(255,255,255,.75);
+    backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  }
+
+  /* ---------- About ---------- */
+  .about{padding:clamp(80px,11vw,130px) 0 clamp(70px,9vw,110px)}
+  .about-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(36px,6vw,84px);align-items:center}
+  .arch{
+    position:relative;border-radius:999px 999px 8px 8px;overflow:hidden;
+    aspect-ratio:4/5;border:1px solid rgba(74,18,32,.22);
+    box-shadow:0 30px 70px rgba(18,42,36,.2), inset 0 0 0 8px rgba(255,255,255,.4);
+  }
+  .arch img{width:100%;height:100%;object-fit:cover;object-position:center 55%;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+  .arch:hover img{transform:scale(1.05)}
+  .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,42,36,.02),rgba(18,42,36,.34));pointer-events:none}
+  .arch-caption{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px 22px 20px;text-align:center;
+    color:var(--cream);font-family:var(--script);font-style:normal;font-size:1.65rem;line-height:1.22;
+    text-shadow:0 2px 14px rgba(0,0,0,.55);
+  }
+  .arch-seal{
+    position:absolute;top:26px;left:50%;transform:translateX(-50%);z-index:2;width:64px;height:64px;border-radius:50%;
+    background:rgba(255,255,255,.94);border:1px solid rgba(74,18,32,.26);
+    display:grid;place-items:center;text-align:center;line-height:1.05;
+    font-size:.48rem;letter-spacing:.15em;text-transform:uppercase;color:var(--wine-deep);font-weight:500;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .arch-seal b{display:block;font-family:var(--script);font-size:1.75rem;letter-spacing:0;font-weight:400;line-height:1}
+  .about-copy .lead{
+    font-family:var(--script);font-size:clamp(2rem,3.6vw,2.9rem);line-height:1.18;font-weight:400;
+    color:var(--wine-deep);margin:10px 0 18px;
+  }
+  .about-copy .lead em{font-style:normal;color:var(--wine)}
+  .about-copy p{color:var(--ink);font-weight:300;margin:0 0 16px;font-size:1rem}
+  .notes{
+    list-style:none;margin:26px 0 30px;padding:0;border-top:1px solid var(--line);
+  }
+  .notes li{
+    display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:baseline;
+    padding:12px 2px;border-bottom:1px solid var(--line);font-size:.92rem;
+  }
+  .notes li b{
+    font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--wine);font-weight:600;
+  }
+  .notes li span{color:var(--ink);font-weight:300}
+  .stats{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap}
+  .stat{display:flex;flex-direction:column}
+  .stat b{font-family:var(--script);font-size:3rem;line-height:1;font-weight:400;color:var(--wine)}
+  .stat span{font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin-top:6px}
+
+  /* ---------- Shared card ---------- */
+  .card{
+    background:var(--card);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border:1px solid var(--line);border-radius:4px;
+    box-shadow:0 24px 60px rgba(74,18,32,.09);
+  }
+
+  /* ---------- Games ---------- */
+  .games{padding:clamp(70px,9vw,110px) 0 clamp(80px,10vw,120px)}
+  .games-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+  .game-card{grid-column:span 2;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease}
+  .game-card:nth-child(4),.game-card:nth-child(5){grid-column:span 3}
+  .game-card:hover{transform:translateY(-6px);box-shadow:0 34px 70px rgba(74,18,32,.16)}
+  .game-art{position:relative;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line)}
+  .game-art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+  .game-card:hover .game-art svg{transform:scale(1.06)}
+  .game-art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,10,0) 40%,rgba(20,12,10,.28));pointer-events:none}
+  .art-sh{background:linear-gradient(155deg,#ded7ca 0%,#b3ab9d 45%,#6f6a62 100%)}
+  .art-ff{background:linear-gradient(155deg,#2c3a4b 0%,#4c4668 55%,#8a6a52 100%)}
+  .art-dmc{background:linear-gradient(155deg,#3a1118 0%,#6E1F2E 55%,#1d0c10 100%)}
+  .art-rb{background:linear-gradient(155deg,#f2e5cf 0%,#dfc7a2 55%,#b08d57 100%)}
+  .art-cod{background:linear-gradient(155deg,#4a463d 0%,#77705f 55%,#2b2723 100%)}
+  .game-body{padding:22px 24px 26px;display:flex;flex-direction:column;flex:1}
+  .game-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+  .game-num{font-family:var(--script);font-style:normal;font-size:1.55rem;line-height:1;color:var(--rose)}
+  .game-genre{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--taupe);font-weight:500}
+  .game-body h3{
+    font-family:var(--script);font-weight:400;font-size:clamp(2.1rem,3vw,2.6rem);
+    line-height:1.05;color:var(--wine-deep);margin:0 0 6px;
+  }
+  .game-body p{margin:0 0 18px;font-size:.9rem;font-weight:300;color:var(--ink);flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips span{
+    font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--wine);
+    border:1px solid rgba(122,27,46,.24);padding:5px 10px;border-radius:100px;background:rgba(255,255,255,.6);
+  }
+
+  /* ---------- Hobbies ---------- */
+  .hobbies{padding:clamp(70px,9vw,110px) 0 clamp(80px,10vw,120px)}
+  .hobby-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .hobby-card{position:relative;overflow:hidden;border-radius:4px;aspect-ratio:4/4.6;border:1px solid var(--line);box-shadow:0 24px 60px rgba(18,42,36,.12);isolation:isolate;background:#d5dfe6}
+  .hobby-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1), filter .6s ease;filter:saturate(.88) contrast(1.02)}
+  .hobby-card:hover img{transform:scale(1.07);filter:saturate(1) contrast(1.03)}
+  .hobby-card::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(42,30,27,0) 35%,rgba(42,30,27,.55) 72%,rgba(42,30,27,.88) 100%);
+  }
+  .hobby-top{position:absolute;top:16px;left:16px;right:16px;z-index:2;display:flex;justify-content:space-between;align-items:center}
+  .hobby-num{font-family:var(--script);font-style:normal;font-size:1.55rem;line-height:1;color:var(--cream);text-shadow:0 2px 10px rgba(0,0,0,.5)}
+  .hobby-tag{
+    font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;color:var(--wine-deep);
+    background:rgba(255,255,255,.92);padding:6px 12px;border-radius:100px;font-weight:500;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .hobby-info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px 24px 22px;color:var(--cream)}
+  .hobby-info h3{font-family:var(--script);font-weight:400;font-size:2.55rem;line-height:1.02;margin:0 0 4px;letter-spacing:0}
+  .hobby-info p{margin:0;font-size:.86rem;font-weight:300;color:rgba(255,255,255,.88);line-height:1.55}
+  .hobby-line{width:34px;height:1px;background:var(--blush);margin-bottom:12px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+  .hobby-card:hover .hobby-line{width:70px}
+
+  /* ---------- Music / Spotify ---------- */
+  .music{padding:clamp(70px,9vw,110px) 0 clamp(80px,10vw,120px)}
+  .music-card{
+    padding:clamp(24px,4vw,46px);
+    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    gap:clamp(28px,4.5vw,56px);align-items:center;
+    background:rgba(255,255,255,.88);
+  }
+  .cassette-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:20px}
+  .cassette{
+    position:relative;z-index:2;width:min(100%,430px);padding:0;border:0;background:none;cursor:pointer;
+    filter:drop-shadow(0 22px 28px rgba(18,42,36,.2));
+    transition:transform .45s cubic-bezier(.2,.8,.2,1);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cassette:hover{transform:translateY(-4px) rotate(-1.1deg)}
+  .cassette:active{transform:translateY(0) scale(.985)}
+  .cassette:focus-visible{outline:2px solid var(--wine);outline-offset:10px;border-radius:20px}
+  .cassette-svg{display:block;width:100%;height:auto;overflow:visible}
+  .cassette .reel{transform-box:fill-box;transform-origin:center;animation:reelSpin 2s linear infinite;animation-play-state:paused}
+  .music-card.is-playing .cassette .reel{animation-play-state:running}
+  @keyframes reelSpin{to{transform:rotate(360deg)}}
+  .tape-led{fill:#9C3B4E;transition:fill .3s ease,filter .3s ease}
+  .music-card.is-playing .tape-led{fill:#F08A9C;filter:drop-shadow(0 0 5px rgba(240,138,156,.95))}
+  .cassette .note{
+    position:absolute;z-index:3;font-family:var(--serif);font-size:1.9rem;line-height:1;color:var(--wine);
+    opacity:0;pointer-events:none;animation:noteFloat 2.6s ease-out infinite;animation-play-state:paused;
+    text-shadow:0 2px 8px rgba(255,255,255,.8);
+  }
+  .music-card.is-playing .cassette .note{animation-play-state:running}
+  .cassette .note-1{left:7%;top:16%;animation-delay:0s}
+  .cassette .note-2{right:4%;top:8%;font-size:1.4rem;animation-delay:.85s}
+  .cassette .note-3{right:9%;top:44%;font-size:1.55rem;animation-delay:1.6s}
+  @keyframes noteFloat{
+    0%{opacity:0;transform:translateY(12px) rotate(-8deg) scale(.8)}
+    18%{opacity:.95}
+    100%{opacity:0;transform:translateY(-48px) rotate(12deg) scale(1.08)}
+  }
+  .tape-meta{display:flex;align-items:center;justify-content:center;gap:12px 22px;flex-wrap:wrap;text-align:center}
+  .tape-status{display:inline-flex;align-items:center;gap:9px;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--wine-deep);font-weight:600}
+  .tape-status .dot{width:8px;height:8px;border-radius:50%;background:var(--blush);transition:background .3s ease,box-shadow .3s ease}
+  .music-card.is-playing .tape-status .dot{background:var(--wine);box-shadow:0 0 0 4px rgba(122,27,46,.14)}
+  .tape-hint{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe)}
+  .spotify-panel{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .spotify-top{display:flex;align-items:center;gap:16px}
+  .vinyl-badge{
+    width:58px;height:58px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#3a2a25,#140d0b 72%);
+    box-shadow:0 10px 24px rgba(18,42,36,.26),inset 0 0 0 1px rgba(255,255,255,.14);
+  }
+  .vinyl-svg{width:100%;height:100%;display:block;transform-origin:center;animation:vinylSpin 16s linear infinite;animation-play-state:paused}
+  .music-card.is-playing .vinyl-svg{animation-play-state:running}
+  @keyframes vinylSpin{to{transform:rotate(360deg)}}
+  .spotify-kicker{display:block;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--wine);font-weight:600;margin-bottom:5px}
+  .spotify-top h3{font-family:var(--script);font-weight:400;font-size:clamp(1.75rem,2.7vw,2.25rem);line-height:1.05;margin:0;color:var(--wine-deep)}
+  .spotify-frame{border-radius:12px;overflow:hidden;background:#121212;min-height:152px;box-shadow:0 16px 36px rgba(18,42,36,.16)}
+  .spotify-frame iframe{display:block;width:100%;border:0}
+  .spotify-link{
+    align-self:flex-start;display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+    font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--wine-deep);
+    border-bottom:1px solid rgba(122,27,46,.32);padding-bottom:4px;transition:color .25s ease,border-color .25s ease;
+  }
+  .spotify-link:hover{color:var(--wine);border-color:var(--wine)}
+
+  /* ---------- Compliment / hello ---------- */
+  .hello{padding:clamp(60px,8vw,100px) 0 clamp(70px,9vw,110px)}
+  .hello-card{
+    padding:clamp(34px,6vw,68px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,60px);align-items:center;
+    position:relative;overflow:hidden;
+  }
+  .hello-card::before{
+    content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;
+    border:1px solid rgba(110,31,46,.16);pointer-events:none;
+  }
+  .hello-card::after{
+    content:"";position:absolute;right:-20px;top:-20px;width:150px;height:150px;border-radius:50%;
+    border:1px solid rgba(110,31,46,.12);pointer-events:none;
+  }
+  .hello-card h2{
+    font-family:var(--script);font-weight:400;font-size:clamp(2.9rem,5.8vw,4.5rem);line-height:1.05;
+    color:var(--wine-deep);margin:8px 0 10px;
+  }
+  .hello-card h2 em{font-style:normal;color:var(--wine)}
+  .hello-card p{color:var(--taupe);font-weight:300;margin:0 0 24px;max-width:46ch}
+  .compliment-box{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+  .compliment-out{
+    min-height:118px;width:100%;display:flex;align-items:center;
+    padding:20px 24px;border-left:3px solid var(--wine);
+    background:rgba(240,246,250,.85);border-radius:0 4px 4px 0;
+    font-family:var(--script);font-style:normal;font-size:1.75rem;line-height:1.28;color:var(--wine-deep);
+    transition:opacity .25s ease, transform .25s ease;
+  }
+  .compliment-out.swap{opacity:0;transform:translateY(6px)}
+
+  /* ---------- Footer ---------- */
+  .site-footer{
+    position:relative;z-index:2;background:var(--pine);color:rgba(255,255,255,.84);
+    padding:42px 0 34px;margin-top:20px;
+  }
+  .footer-row{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+  .footer-brand{display:flex;align-items:center;gap:14px}
+  .footer-brand .monogram{width:40px;height:40px;font-size:1.65rem;background:var(--cream);color:var(--pine);box-shadow:none;padding-bottom:4px}
+  .footer-brand b{font-family:var(--script);font-weight:400;font-size:1.85rem;color:var(--cream);display:block;line-height:1;padding-right:3px}
+  .footer-brand small{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.55);display:block;margin-top:4px}
+  .footer-links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+  .footer-links a{
+    text-decoration:none;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.78);
+    transition:color .25s ease;
+  }
+  .footer-links a:hover{color:var(--cream)}
+  .footer-fine{font-size:.72rem;font-weight:300;color:rgba(255,255,255,.55);margin:22px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+  /* ---------- Garden critters & bubbles ---------- */
+  .critter-layer{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+  .critter{
+    position:fixed;left:0;top:0;pointer-events:auto;cursor:pointer;z-index:6;
+    will-change:transform;user-select:none;-webkit-tap-highlight-color:transparent;
+    filter:drop-shadow(0 7px 9px rgba(42,30,27,.26));
+  }
+  .critter svg{display:block;width:100%;height:100%;overflow:visible}
+  .critter.react .c-inner{animation:wiggle .62s cubic-bezier(.3,.1,.3,1)}
+  @keyframes wiggle{
+    0%{transform:rotate(0) scale(1)}
+    22%{transform:rotate(-20deg) scale(1.28)}
+    48%{transform:rotate(17deg) scale(1.18)}
+    72%{transform:rotate(-9deg) scale(1.1)}
+    100%{transform:rotate(0) scale(1)}
+  }
+  .critter.poof .c-inner{animation:poof .5s ease forwards}
+  @keyframes poof{to{transform:scale(0) rotate(220deg);opacity:0}}
+  .bfly .wl{transform-origin:40px 32px;animation:flap .4s ease-in-out infinite alternate}
+  .bfly .wr{transform-origin:40px 32px;animation:flap .4s ease-in-out infinite alternate}
+  @keyframes flap{from{transform:scaleX(1)}to{transform:scaleX(.28)}}
+  .bee .wing{transform-origin:30px 26px;animation:buzzw .11s linear infinite alternate}
+  @keyframes buzzw{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+  .cardinal .wing{transform-origin:32px 30px;animation:cardWing .26s ease-in-out infinite alternate}
+  @keyframes cardWing{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+  .dfly .dw{transform-origin:40px 30px;animation:dfw .14s ease-in-out infinite alternate}
+  @keyframes dfw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+
+  /* ---------- Winter snowfall ---------- */
+  .snowfall{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+  .snowfall i{
+    position:absolute;top:-8vh;border-radius:50%;background:#fff;opacity:.85;
+    box-shadow:0 0 6px rgba(255,255,255,.85);animation:snowFall linear infinite;
+  }
+  @keyframes snowFall{
+    0%{transform:translate3d(0,-8vh,0)}
+    100%{transform:translate3d(var(--drift,30px),108vh,0)}
+  }
+
+  .quip-bubble{
+    position:fixed;z-index:50;max-width:270px;padding:10px 18px;
+    background:var(--cream);border:1px solid rgba(122,27,46,.35);border-left:3px solid var(--wine);
+    color:var(--wine-deep);font-family:var(--script);font-style:normal;font-size:1.45rem;line-height:1.28;
+    box-shadow:0 14px 34px rgba(18,42,36,.24);border-radius:3px;
+    opacity:0;transform:translateY(10px) scale(.95);transition:opacity .22s ease, transform .22s ease;
+    pointer-events:none;
+  }
+  .quip-bubble.show{opacity:1;transform:translateY(0) scale(1)}
+
+  .garden-hint{
+    position:fixed;left:clamp(12px,2.4vw,26px);bottom:clamp(12px,2.4vw,26px);z-index:7;
+    display:inline-flex;align-items:center;gap:10px;
+    padding:10px 16px;border-radius:100px;
+    background:rgba(255,255,255,.92);border:1px solid rgba(122,27,46,.24);
+    box-shadow:0 12px 30px rgba(18,42,36,.16);
+    font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wine-deep);font-weight:500;
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  .garden-hint .dot{width:8px;height:8px;border-radius:50%;background:var(--rose);animation:pulse 2.2s ease-in-out infinite;flex:none}
+  .garden-hint b{color:var(--wine);font-weight:600}
+  .garden-hint.hide{opacity:0;transform:translateY(10px);pointer-events:none}
+  @media (max-width:520px){.garden-hint{font-size:.58rem;padding:8px 12px;gap:8px}}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1), transform .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .about-grid{grid-template-columns:1fr;gap:44px}
+    .arch{max-width:420px;margin-inline:auto;aspect-ratio:4/4.4}
+    .games-grid{grid-template-columns:repeat(2,1fr)}
+    .game-card,.game-card:nth-child(4),.game-card:nth-child(5){grid-column:span 1}
+    .game-card:last-child{grid-column:span 2}
+    .hobby-grid{grid-template-columns:repeat(2,1fr)}
+    .music-card{grid-template-columns:1fr}
+    .hello-card{grid-template-columns:1fr}
+    .hello-card > div:first-child{display:contents}
+    .hello-card .eyebrow{order:1;justify-self:start}
+    .hello-card h2{order:2}
+    .hello-card > div:first-child > p:not(.eyebrow){order:3}
+    .hello-card .compliment-box{order:4;margin-top:6px}
+    .hello-card > div:first-child > .btn{order:5;justify-self:start;margin-top:8px}
+  }
+  @media (max-width:720px){
+    .nav a.nav-link{display:none}
+    .brand-text small{display:none}
+    .notes li{grid-template-columns:110px 1fr;gap:12px}
+  }
+  @media (max-width:620px){
+    .games-grid{grid-template-columns:1fr}
+    .game-card:last-child{grid-column:span 1}
+    .hobby-grid{grid-template-columns:1fr}
+    .hobby-card{aspect-ratio:4/3.6}
+    .hero{padding-top:110px}
+    .hero-actions .btn{width:100%;justify-content:center}
+    .stats{gap:24px}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .garden-bg img,.ribbon-track{animation:none}
+    .reveal{opacity:1;transform:none;transition:none}
+    .critter,.snowfall{display:none}
+    .cassette .reel,.cassette .note,.vinyl-svg{animation:none}
+    .cassette .note{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="garden-bg" aria-hidden="true">
+  <img src="assets/winter-garden.jpg" alt="">
+</div>
+<div class="garden-veil" aria-hidden="true"></div>
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#top" aria-label="Janicah — home">
+    <span class="monogram">J</span>
+    <span class="brand-text"><b>Janicah</b><small>Portfolio · Vol. XVII</small></span>
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a class="nav-link" href="#about">About</a>
+    <a class="nav-link" href="#games">Games</a>
+    <a class="nav-link" href="#hobbies">Pastimes</a>
+    <a class="nav-link" href="#music">Music</a>
+    <a class="nav-cta" href="#hello">Say hi</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <button class="rose-btn rose-a" type="button" aria-label="A rose. It has opinions."
+      data-quips="Ouch. Thorns. Obviously.|Smell, don't poke.|A rose by any other name would still press charges.|I'm decorative, not a button.">
+      <svg viewBox="0 0 120 140" role="presentation">
+        <path d="M62 70 C60 92 64 116 60 140" stroke="#4F5F44" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M61 96 C44 88 32 92 24 102 C40 108 54 104 61 96 Z" fill="#5C6D4E"/>
+        <path d="M62 110 C78 100 92 104 100 112 C86 120 72 118 62 110 Z" fill="#4F5F44"/>
+        <path d="M60 122 C48 118 38 120 32 126 C44 132 54 129 60 122 Z" fill="#67795A"/>
+        <g>
+          <circle cx="60" cy="52" r="34" fill="#7C2436"/>
+          <path d="M60 18 C84 18 96 38 94 56 C92 78 74 90 58 88 C40 86 26 72 28 52 C30 32 42 18 60 18 Z" fill="#8E2F44"/>
+          <path d="M60 24 C78 24 88 40 86 54 C84 72 70 82 58 80 C44 78 34 68 36 52 C38 36 46 24 60 24 Z" fill="#A33F55"/>
+          <path d="M60 32 C72 32 79 43 77 53 C75 66 65 73 57 71 C47 69 41 62 43 51 C45 40 51 32 60 32 Z" fill="#7C2436"/>
+          <path d="M60 40 C68 40 72 47 71 54 C69 62 62 66 57 64 C51 62 48 57 49 51 C51 44 54 40 60 40 Z" fill="#B8566A"/>
+          <path d="M60 47 C65 47 67 51 66 55 C65 60 61 62 58 61 C55 60 53 57 54 54 C55 50 57 47 60 47 Z" fill="#8E2F44"/>
+          <path d="M57 53 C59 50 63 51 63 54 C63 57 59 59 57 57" stroke="#F6E7D4" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>
+        </g>
+      </svg>
+    </button>
+    <button class="rose-btn rose-b" type="button" aria-label="Another rose. Equally dramatic."
+      data-quips="I'm blooming. Do not disturb.|Thorns first, small talk second.|You clicked a rose. It's giving main character.|Careful, I'm basically a celebrity here.">
+      <svg viewBox="0 0 120 140" role="presentation">
+        <path d="M58 70 C62 94 56 116 60 140" stroke="#4F5F44" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M59 100 C76 90 90 94 98 104 C82 110 68 108 59 100 Z" fill="#5C6D4E"/>
+        <path d="M58 114 C44 104 30 108 22 116 C36 124 50 122 58 114 Z" fill="#4F5F44"/>
+        <g>
+          <circle cx="60" cy="52" r="33" fill="#8E2F44"/>
+          <path d="M60 19 C82 19 94 38 92 56 C90 76 74 88 58 86 C42 84 28 72 30 52 C32 34 44 19 60 19 Z" fill="#A33F55"/>
+          <path d="M60 26 C76 26 86 40 84 54 C82 70 70 80 58 78 C46 76 36 66 38 52 C40 38 48 26 60 26 Z" fill="#7C2436"/>
+          <path d="M60 34 C70 34 77 44 75 54 C73 65 64 71 57 69 C49 67 44 60 46 51 C48 41 53 34 60 34 Z" fill="#B8566A"/>
+          <path d="M60 42 C67 42 71 48 70 54 C68 61 62 65 57 63 C52 61 50 56 51 51 C53 45 56 42 60 42 Z" fill="#8E2F44"/>
+          <path d="M57 52 C59 49 63 50 63 53 C63 56 59 58 57 56" stroke="#F6E7D4" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85"/>
+        </g>
+      </svg>
+    </button>
+
+    <div class="hero-inner">
+      <p class="eyebrow">Portfolio · Vol. XVII · Est. 2009</p>
+      <h1 class="hero-name">Janicah<span class="flourish">.</span></h1>
+      <p class="hero-sub">Seventeen. Equal parts sugar and sarcasm.</p>
+      <p class="hero-tag">
+        Piano keys, salt water, thrifted treasures, and a controller with suspiciously good aim.
+        I&rsquo;ll be sweet about it &mdash; eventually.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="#about">Wander the winter garden</a>
+        <a class="btn btn-ghost" href="#games">See what I&rsquo;m into</a>
+      </div>
+      <p class="hero-note"><span class="dot"></span> Click anything that moves. They love it. (They don&rsquo;t.)</p>
+    </div>
+  </section>
+
+  <!-- ============ RIBBON ============ -->
+  <div class="ribbon" aria-hidden="true">
+    <div class="ribbon-track">
+      <span>piano keys <i>&#10022;</i> salt water <i>&#10022;</i> thrifted gems <i>&#10022;</i> skate wax <i>&#10022;</i> butter &amp; sugar <i>&#10022;</i> sleigh bells <i>&#10022;</i> silent hill fog <i>&#10022;</i> style points <i>&#10022;</i> dry commentary <i>&#10022;</i></span>
+      <span>piano keys <i>&#10022;</i> salt water <i>&#10022;</i> thrifted gems <i>&#10022;</i> skate wax <i>&#10022;</i> butter &amp; sugar <i>&#10022;</i> sleigh bells <i>&#10022;</i> silent hill fog <i>&#10022;</i> style points <i>&#10022;</i> dry commentary <i>&#10022;</i></span>
+    </div>
+  </div>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="arch reveal">
+        <img src="assets/winter-gate.jpg" alt="A snow-covered path through a garden gate framed by frosted evergreens">
+        <div class="arch-seal"><span><b>J</b>Est. 2009</span></div>
+        <div class="arch-caption">&ldquo;I&rsquo;m not dramatic. I&rsquo;m just well-lit.&rdquo;</div>
+      </div>
+
+      <div class="about-copy reveal">
+        <p class="eyebrow">01 &mdash; About</p>
+        <p class="lead">A bubbly girl with a <em>dry</em> commentary track.</p>
+        <p>
+          Hi, I&rsquo;m Janicah. I&rsquo;m seventeen, and I&rsquo;ve somehow built a personality out of
+          piano scales, ocean spray, thrift-store finds, and video games that would make a therapist
+          take notes. I&rsquo;m the friend who hypes you up, then quietly roasts you in one sentence
+          &mdash; affectionately. Mostly.
+        </p>
+        <p>
+          I like my hobbies like I like my gardens: a little wild, very deliberate, and full of things
+          that bite back. Whether I&rsquo;m baking something ambitious, landing a kickflip (on camera,
+          once), or surviving another foggy night in Silent Hill, I bring the same energy &mdash;
+          enthusiastic, competitive, and suspiciously calm.
+        </p>
+
+        <ul class="notes">
+          <li><b>Currently</b><span>17, pretending to be unbothered, failing adorably.</span></li>
+          <li><b>Signature move</b><span>Sight-read piano, then roast you in 4/4 time.</span></li>
+          <li><b>Game taste</b><span>Psychological horror, epic fantasy, stylish violence.</span></li>
+          <li><b>Weakness</b><span>A thrift store with a &ldquo;sale&rdquo; sign.</span></li>
+          <li><b>Love language</b><span>Baked goods and backhanded compliments.</span></li>
+        </ul>
+
+        <div class="stats">
+          <div class="stat"><b>17</b><span>Years of material</span></div>
+          <div class="stat"><b>05</b><span>Games on rotation</span></div>
+          <div class="stat"><b>06</b><span>Hobbies, zero chill</span></div>
+          <div class="stat"><b>&infin;</b><span>Unsolicited opinions</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAMES ============ -->
+  <section class="games" id="games">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">02 &mdash; On Rotation</p>
+        <h2>Games I take <em>very</em> seriously.</h2>
+        <p>Five titles that explain my taste better than I ever could. Yes, I have opinions about all of them. No, you may not disagree.</p>
+      </div>
+
+      <div class="games-grid">
+        <!-- Silent Hill -->
+        <article class="game-card card reveal">
+          <div class="game-art art-sh">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Foggy town skyline with a radio tower">
+              <circle cx="252" cy="50" r="26" fill="#f6efe2" opacity=".5"/>
+              <path d="M0 142 L36 122 L36 100 L56 100 L56 112 L84 112 L84 72 L94 60 L104 72 L104 132 L138 132 L138 102 L168 102 L168 86 L184 86 L184 132 L216 132 L216 62 L228 62 L228 48 L232 48 L232 62 L240 62 L240 132 L284 132 L284 118 L320 118 L320 180 L0 180 Z" fill="#35332f" opacity=".82"/>
+              <path d="M236 48 L236 20 M228 30 L244 30 M230 38 L242 38" stroke="#35332f" stroke-width="2" opacity=".7"/>
+              <ellipse cx="70" cy="148" rx="90" ry="15" fill="#f6efe2" opacity=".34"/>
+              <ellipse cx="200" cy="162" rx="120" ry="18" fill="#f6efe2" opacity=".3"/>
+              <ellipse cx="290" cy="138" rx="60" ry="12" fill="#f6efe2" opacity=".26"/>
+              <g fill="#f6efe2" opacity=".55">
+                <rect x="92" y="84" width="4" height="5"/><rect x="98" y="94" width="4" height="5"/>
+                <rect x="150" y="110" width="4" height="5"/><rect x="226" y="82" width="4" height="5"/>
+              </g>
+              <g fill="#f6efe2" opacity=".5">
+                <circle cx="28" cy="46" r="1.6"/><circle cx="42" cy="58" r="1.2"/><circle cx="60" cy="40" r="1.4"/>
+                <circle cx="110" cy="34" r="1.2"/><circle cx="150" cy="50" r="1.6"/><circle cx="186" cy="34" r="1.1"/>
+                <circle cx="286" cy="80" r="1.3"/><circle cx="300" cy="42" r="1.2"/>
+              </g>
+            </svg>
+          </div>
+          <div class="game-body">
+            <div class="game-meta"><span class="game-num">No. 01</span><span class="game-genre">Survival Horror</span></div>
+            <h3>Silent Hill</h3>
+            <p>Fog, radio static, and the calm certainty that something is directly behind you. I play it for the ambiance, obviously. The screaming is incidental.</p>
+            <div class="chips"><span>fog</span><span>radio static</span><span>bad decisions</span></div>
+          </div>
+        </article>
+
+        <!-- Final Fantasy -->
+        <article class="game-card card reveal">
+          <div class="game-art art-ff">
+            <svg viewBox="0 0 320 180" role="img" aria-label="A glowing crystal with sparkles">
+              <ellipse cx="160" cy="150" rx="62" ry="10" fill="#0f1620" opacity=".35"/>
+              <ellipse cx="160" cy="88" rx="78" ry="30" fill="none" stroke="#e8d9bd" stroke-width="1.4" opacity=".5" transform="rotate(-18 160 88)"/>
+              <polygon points="160,24 192,74 160,154 128,74" fill="#d7e9ee" opacity=".9"/>
+              <polygon points="160,24 160,154 128,74" fill="#9cc4d2" opacity=".75"/>
+              <polygon points="160,24 160,154 192,74" fill="#f0f8fa" opacity=".62"/>
+              <polygon points="160,24 176,60 160,74 144,60" fill="#ffffff" opacity=".55"/>
+              <g fill="#f6ecd8">
+                <path d="M70 48 l2.6 7 7 2.6 -7 2.6 -2.6 7 -2.6 -7 -7 -2.6 7 -2.6 z" opacity=".9"/>
+                <path d="M246 58 l2 5.4 5.4 2 -5.4 2 -2 5.4 -2 -5.4 -5.4 -2 5.4 -2 z" opacity=".85"/>
+                <path d="M238 124 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6 z" opacity=".7"/>
+                <path d="M88 116 l1.6 4.4 4.4 1.6 -4.4 1.6 -1.6 4.4 -1.6 -4.4 -4.4 -1.6 4.4 -1.6 z" opacity=".7"/>
+                <circle cx="60" cy="88" r="1.6" opacity=".7"/><circle cx="270" cy="36" r="1.4" opacity=".7"/>
+                <circle cx="102" cy="30" r="1.3" opacity=".6"/><circle cx="214" cy="140" r="1.3" opacity=".6"/>
+              </g>
+            </svg>
+          </div>
+          <div class="game-body">
+            <div class="game-meta"><span class="game-num">No. 02</span><span class="game-genre">Epic RPG</span></div>
+            <h3>Final Fantasy</h3>
+            <p>Crystals, destiny, and a party that argues about everything. It&rsquo;s basically my family dinners, except with better swords and a soundtrack that makes me emotional.</p>
+            <div class="chips"><span>crystals</span><span>long cutscenes</span><span>feelings</span></div>
+          </div>
+        </article>
+
+        <!-- Devil May Cry -->
+        <article class="game-card card reveal">
+          <div class="game-art art-dmc">
+            <svg viewBox="0 0 320 180" role="img" aria-label="Two crossed swords">
+              <circle cx="160" cy="90" r="56" fill="none" stroke="#e8d9bd" stroke-width="1" opacity=".25"/>
+              <circle cx="160" cy="90" r="72" fill="none" stroke="#e8d9bd" stroke-width="1" opacity=".14"/>
+              <g transform="rotate(42 160 90)">
+                <rect x="154" y="14" width="12" height="104" fill="#eadcc6"/>
+                <polygon points="154,14 160,2 166,14" fill="#eadcc6"/>
+                <rect x="140" y="118" width="40" height="8" rx="3" fill="#b08d57"/>
+                <rect x="156" y="126" width="8" height="34" fill="#5a3a2a"/>
+                <circle cx="160" cy="164" r="6" fill="#b08d57"/>
+              </g>
+              <g transform="rotate(-42 160 90)">
+                <rect x="154" y="14" width="12" height="104" fill="#d9c6aa"/>
+                <polygon points="154,14 160,2 166,14" fill="#d9c6aa"/>
+                <rect x="140" y="118" width="40" height="8" rx="3" fill="#b08d57"/>
+                <rect x="156" y="126" width="8" height="34" fill="#5a3a2a"/>
+                <circle cx="160" cy="164" r="6" fill="#b08d57"/>
+              </g>
+              <path d="M160 62 C170 72 172 84 166 94 C176 86 182 74 180 64 C172 68 166 66 160 62 Z" fill="#c98b93" opacity=".8"/>
+              <path d="M160 118 C150 108 148 96 154 86 C144 94 138 106 140 116 C148 112 154 114 160 118 Z" fill="#c98b93" opacity=".8"/>
+            </svg>
+          </div>
+          <div class="game-body">
+            <div class="game-meta"><span class="game-num">No. 03</span><span class="game-genre">Stylish Action</span></div>
+            <h3>Devil May Cry</h3>
+            <p>Why walk when you can juggle demons mid-air? Style points are the only points that matter, and I am nothing if not stylish.</p>
+            <div class="chips"><span>SSS rank</span><span>sword juggling</span><span>one-liners</span></div>
+          </div>
+        </article>
+
+        <!-- Roblox -->
+        <article class="game-card card reveal">
+          <div class="game-art art-rb">
+            <svg viewBox="0 0 320 180" role="img" aria-label="A blocky character and floating cubes">
+              <g opacity=".5" fill="#b08d57">
+                <rect x="34" y="34" width="20" height="20" rx="3" transform="rotate(-14 44 44)"/>
+                <rect x="264" y="44" width="26" height="26" rx="4" transform="rotate(12 277 57)"/>
+                <rect x="58" y="126" width="16" height="16" rx="3" transform="rotate(20 66 134)"/>
+                <rect x="244" y="122" width="18" height="18" rx="3" transform="rotate(-10 253 131)"/>
+              </g>
+              <g>
+                <rect x="92" y="118" width="24" height="48" rx="6" fill="#6E1F2E"/>
+                <rect x="204" y="118" width="24" height="48" rx="6" fill="#6E1F2E"/>
+                <rect x="116" y="108" width="88" height="58" rx="8" fill="#7C2436"/>
+                <rect x="128" y="42" width="64" height="58" rx="10" fill="#e8c39a" stroke="#2a1e1b" stroke-width="2.5"/>
+                <rect x="142" y="62" width="9" height="12" rx="2" fill="#2a1e1b"/>
+                <rect x="169" y="62" width="9" height="12" rx="2" fill="#2a1e1b"/>
+                <path d="M146 82 Q160 92 174 82" stroke="#2a1e1b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <rect x="130" y="106" width="60" height="10" rx="4" fill="#f6ecd8" opacity=".65"/>
+              </g>
+            </svg>
+          </div>
+          <div class="game-body">
+            <div class="game-meta"><span class="game-num">No. 04</span><span class="game-genre">Anything &amp; Everything</span></div>
+            <h3>Roblox</h3>
+            <p>Chaos with friends, questionable obbies, and at least one game I refuse to explain to adults. You had to be there. Actually, be glad you weren&rsquo;t.</p>
+            <div class="chips"><span>obbys</span><span>squad chaos</span><span>unexplained</span></div>
+          </div>
+        </article>
+
+        <!-- CODM -->
+        <article class="game-card card reveal">
+          <div class="game-art art-cod">
+            <svg viewBox="0 0 320 180" role="img" aria-label="A tactical helmet inside a crosshair">
+              <g stroke="#e9dcc7" stroke-width="1.6" fill="none" opacity=".75">
+                <circle cx="160" cy="90" r="54"/>
+                <circle cx="160" cy="90" r="72" opacity=".4"/>
+                <path d="M160 12 L160 50 M160 130 L160 168 M82 90 L124 90 M196 90 L238 90"/>
+              </g>
+              <path d="M118 106 C118 62 138 42 160 42 C182 42 202 62 202 106 L202 122 L182 122 L182 110 L138 110 L138 122 L118 122 Z" fill="#1f1c19"/>
+              <rect x="136" y="82" width="48" height="15" rx="7.5" fill="#b08d57"/>
+              <rect x="146" y="50" width="28" height="7" rx="3.5" fill="#4d483f"/>
+              <circle cx="160" cy="90" r="3.4" fill="#f6ecd8"/>
+              <g fill="#f6ecd8" opacity=".6">
+                <rect x="252" y="128" width="5" height="16" rx="1"/><rect x="262" y="124" width="5" height="20" rx="1"/><rect x="272" y="130" width="5" height="14" rx="1"/>
+              </g>
+            </svg>
+          </div>
+          <div class="game-body">
+            <div class="game-meta"><span class="game-num">No. 05</span><span class="game-genre">Tactical FPS</span></div>
+            <h3>CODM: Warfare</h3>
+            <p>Warfare mode. I don&rsquo;t miss, and I don&rsquo;t let it go. I&rsquo;m the teammate who calls it, wins the clutch, and never mentions it again. Repeatedly.</p>
+            <div class="chips"><span>clutch plays</span><span>map control</span><span>no mercy</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOBBIES ============ -->
+  <section class="hobbies" id="hobbies">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">03 &mdash; Pastimes</p>
+        <h2>Six hobbies, <em>zero</em> chill.</h2>
+        <p>Off-screen I&rsquo;m usually making noise, catching waves, hunting bargains, or covering the kitchen in flour. Sometimes all in one weekend.</p>
+      </div>
+
+      <div class="hobby-grid">
+        <article class="hobby-card reveal">
+          <img src="assets/piano.jpg" alt="Hands playing a piano" loading="lazy">
+          <div class="hobby-top"><span class="hobby-num">01</span><span class="hobby-tag">Keys</span></div>
+          <div class="hobby-info">
+            <div class="hobby-line"></div>
+            <h3>Piano</h3>
+            <p>Sight-reading by day, dramatic minor chords by night. My neighbours are very patient people.</p>
+          </div>
+        </article>
+
+        <article class="hobby-card reveal">
+          <img src="assets/surf.jpg" alt="A surfer riding a turquoise wave" loading="lazy">
+          <div class="hobby-top"><span class="hobby-num">02</span><span class="hobby-tag">Salt</span></div>
+          <div class="hobby-info">
+            <div class="hobby-line"></div>
+            <h3>Surfing</h3>
+            <p>Mostly standing. Occasionally the ocean wins. Either way, I come back with better hair and worse attitude.</p>
+          </div>
+        </article>
+
+        <article class="hobby-card reveal">
+          <img src="assets/thrift.jpg" alt="A rack of thrifted clothes in neutral tones" loading="lazy">
+          <div class="hobby-top"><span class="hobby-num">03</span><span class="hobby-tag">Find</span></div>
+          <div class="hobby-info">
+            <div class="hobby-line"></div>
+            <h3>Thrifting</h3>
+            <p>One person&rsquo;s clutter is my entire personality. I go in for one shirt and leave with a lifestyle.</p>
+          </div>
+        </article>
+
+        <article class="hobby-card reveal">
+          <img src="assets/skate.jpg" alt="A skateboarder on a ledge at sunset" loading="lazy">
+          <div class="hobby-top"><span class="hobby-num">04</span><span class="hobby-tag">Grip</span></div>
+          <div class="hobby-info">
+            <div class="hobby-line"></div>
+            <h3>Skateboarding</h3>
+            <p>Kickflips attempted, gravity undefeated. The trick is to land it once, film it, and retire immediately.</p>
+          </div>
+        </article>
+
+        <article class="hobby-card reveal">
+          <img src="assets/cook.jpg" alt="Fresh ingredients laid out for cooking" loading="lazy">
+          <div class="hobby-top"><span class="hobby-num">05</span><span class="hobby-tag">Heat</span></div>
+          <div class="hobby-info">
+            <div class="hobby-line"></div>
+            <h3>Cooking</h3>
+            <p>Recipes are suggestions. Knife skills are not. I improvise, and the smoke alarm is my hype man.</p>
+          </div>
+        </article>
+
+        <article class="hobby-card reveal">
+          <img src="assets/bake.jpg" alt="Freshly baked cookies" loading="lazy">
+          <div class="hobby-top"><span class="hobby-num">06</span><span class="hobby-tag">Butter</span></div>
+          <div class="hobby-info">
+            <div class="hobby-line"></div>
+            <h3>Baking</h3>
+            <p>I bake for people I like and people I&rsquo;m judging. The cookies don&rsquo;t know which is which.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MUSIC / SPOTIFY ============ -->
+  <section class="music" id="music">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">04 &mdash; Liner Notes</p>
+        <h2>Side A: <em>foggy</em>, dramatic, on repeat.</h2>
+        <p>What plays while I sight-read piano, bake something ambitious, and pretend the fog doesn&rsquo;t get to me. Flip the tape for a little drama &mdash; then steal the playlist.</p>
+      </div>
+
+      <div class="music-card card reveal">
+        <div class="cassette-stage">
+          <button class="cassette" id="cassetteBtn" type="button" aria-pressed="false" aria-label="Play the cassette">
+            <svg class="cassette-svg" viewBox="0 0 420 268" aria-hidden="true">
+              <defs>
+                <linearGradient id="cassShell" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FBFDFE"/>
+                  <stop offset=".55" stop-color="#E6EEF3"/>
+                  <stop offset="1" stop-color="#C6D5DF"/>
+                </linearGradient>
+                <linearGradient id="cassWindow" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#3A201C"/>
+                  <stop offset="1" stop-color="#1B0E0C"/>
+                </linearGradient>
+              </defs>
+              <rect x="8" y="14" width="404" height="248" rx="22" fill="#122A24" opacity=".13"/>
+              <rect x="4" y="4" width="412" height="252" rx="20" fill="url(#cassShell)" stroke="#7A1B2E" stroke-opacity=".36" stroke-width="1.5"/>
+              <rect x="9" y="9" width="402" height="242" rx="16" fill="none" stroke="#FFFFFF" stroke-opacity=".75"/>
+              <g fill="#C9D8E2" stroke="#7A1B2E" stroke-opacity=".32" stroke-width="1">
+                <circle cx="25" cy="25" r="4.5"/><circle cx="395" cy="25" r="4.5"/>
+                <circle cx="25" cy="237" r="4.5"/><circle cx="395" cy="237" r="4.5"/>
+              </g>
+              <g stroke="#7A1B2E" stroke-opacity=".38" stroke-width="1.1">
+                <path d="M22 25 H28 M25 22 V28"/><path d="M392 25 H398 M395 22 V28"/>
+                <path d="M22 237 H28 M25 234 V240"/><path d="M392 237 H398 M395 234 V240"/>
+              </g>
+              <rect x="42" y="22" width="336" height="68" rx="7" fill="#FFFFFF" opacity=".96" stroke="#7A1B2E" stroke-opacity=".2"/>
+              <rect x="42" y="22" width="336" height="10" rx="5" fill="#7A1B2E"/>
+              <text x="56" y="50" font-family="Jost, sans-serif" font-size="8.4" letter-spacing="2.4" font-weight="600" fill="#7A1B2E">SIDE A &#183; 60 MIN &#183; TYPE II &#183; NR</text>
+              <text x="56" y="79" font-family="Pinyon Script, Cormorant Garamond, serif" font-size="27" fill="#4A1220">Fog &amp; Sarcasm</text>
+              <text x="364" y="77" text-anchor="end" font-family="Jost, sans-serif" font-size="7.6" letter-spacing="1.8" fill="#6B7A83">JANICAH &#183; XVII</text>
+              <circle class="tape-led" cx="364" cy="49" r="4.2" fill="#9C3B4E"/>
+              <rect x="74" y="102" width="272" height="80" rx="12" fill="url(#cassWindow)" stroke="#7A1B2E" stroke-opacity=".5"/>
+              <rect x="80" y="108" width="260" height="68" rx="8" fill="none" stroke="#FFFFFF" stroke-opacity=".14"/>
+              <path d="M142 174 H278" stroke="#150B09" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+              <g class="reel">
+                <circle cx="142" cy="142" r="31" fill="#3A211D"/>
+                <circle cx="142" cy="142" r="24" fill="#221210"/>
+                <circle cx="142" cy="142" r="18" fill="#5A342C"/>
+                <circle cx="142" cy="142" r="11.5" fill="#F1E2CE"/>
+                <path d="M142 131.5 V152.5 M131.5 142 H152.5 M134.6 134.6 L149.4 149.4 M149.4 134.6 L134.6 149.4" stroke="#B99A7B" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="142" cy="142" r="4" fill="#2A1714"/>
+              </g>
+              <g class="reel">
+                <circle cx="278" cy="142" r="31" fill="#3A211D"/>
+                <circle cx="278" cy="142" r="24" fill="#221210"/>
+                <circle cx="278" cy="142" r="18" fill="#5A342C"/>
+                <circle cx="278" cy="142" r="11.5" fill="#F1E2CE"/>
+                <path d="M278 131.5 V152.5 M267.5 142 H288.5 M270.6 134.6 L285.4 149.4 M285.4 134.6 L270.6 149.4" stroke="#B99A7B" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="278" cy="142" r="4" fill="#2A1714"/>
+              </g>
+              <path d="M116 256 L136 210 H284 L304 256 Z" fill="#DCE7EE" stroke="#7A1B2E" stroke-opacity=".3" stroke-width="1.2"/>
+              <circle cx="164" cy="238" r="7" fill="#2A1714" opacity=".86"/>
+              <circle cx="256" cy="238" r="7" fill="#2A1714" opacity=".86"/>
+              <circle cx="210" cy="240" r="3" fill="#7A1B2E" opacity=".5"/>
+              <text x="210" y="223" text-anchor="middle" font-family="Jost, sans-serif" font-size="7.2" letter-spacing="2.2" fill="#7A1B2E" opacity=".72">JANICAH</text>
+            </svg>
+            <span class="note note-1" aria-hidden="true">&#9834;</span>
+            <span class="note note-2" aria-hidden="true">&#9835;</span>
+            <span class="note note-3" aria-hidden="true">&#9834;</span>
+          </button>
+          <div class="tape-meta">
+            <span class="tape-status"><span class="dot"></span><span id="tapeStatus">Side A &middot; paused</span></span>
+            <span class="tape-hint" id="tapeHint">Click the tape to play</span>
+          </div>
+        </div>
+
+        <div class="spotify-panel">
+          <div class="spotify-top">
+            <span class="vinyl-badge" aria-hidden="true">
+              <svg class="vinyl-svg" viewBox="0 0 64 64">
+                <circle cx="32" cy="32" r="30" fill="#191110"/>
+                <circle cx="32" cy="32" r="26" fill="none" stroke="#3B2A25" stroke-width="1.2"/>
+                <circle cx="32" cy="32" r="22" fill="none" stroke="#3B2A25" stroke-width="1.1"/>
+                <circle cx="32" cy="32" r="18" fill="none" stroke="#4A342D" stroke-width="1"/>
+                <path d="M32 10 A22 22 0 0 1 54 32" fill="none" stroke="#FFFFFF" stroke-width="1.6" opacity=".24" stroke-linecap="round"/>
+                <circle cx="32" cy="32" r="12.5" fill="#7A1B2E"/>
+                <circle cx="32" cy="32" r="9.6" fill="none" stroke="#D9A3AC" stroke-width=".9" opacity=".85"/>
+                <circle cx="32" cy="32" r="3" fill="#FFFFFF"/>
+                <circle cx="32" cy="32" r="1.1" fill="#4A1220"/>
+              </svg>
+            </span>
+            <div>
+              <span class="spotify-kicker">Now spinning on Spotify</span>
+              <h3>Promise &mdash; Akira Yamaoka</h3>
+            </div>
+          </div>
+          <div class="spotify-frame">
+            <iframe src="https://open.spotify.com/embed/track/1vLLH1KLHcmjYk4ouYGZiF?utm_source=generator&amp;theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify track: Promise by Akira Yamaoka"></iframe>
+          </div>
+          <a class="spotify-link" href="https://open.spotify.com/track/1vLLH1KLHcmjYk4ouYGZiF" target="_blank" rel="noopener">Open the track in Spotify <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HELLO ============ -->
+  <section class="hello" id="hello">
+    <div class="wrap">
+      <div class="hello-card card reveal">
+        <div>
+          <p class="eyebrow">05 &mdash; Say Hi</p>
+          <h2>Bring snacks. Or a <em>really</em> good thrift spot.</h2>
+          <p>I&rsquo;m always taking game recommendations, surf reports, and questionable baking challenges. In the meantime, here&rsquo;s a compliment. You look like you need one.</p>
+          <a class="btn btn-solid" href="#top">Back to the top</a>
+        </div>
+        <div class="compliment-box">
+          <div class="compliment-out" id="complimentOut" aria-live="polite">Press the button. I dare you.</div>
+          <button class="btn btn-ghost" id="complimentBtn" type="button">Compliment me</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <a class="footer-brand" href="#top" style="text-decoration:none">
+        <span class="monogram">J</span>
+        <span><b>Janicah</b><small>Portfolio · Vol. XVII</small></span>
+      </a>
+      <div class="footer-links">
+        <a href="#about">About</a>
+        <a href="#games">Games</a>
+        <a href="#hobbies">Pastimes</a>
+        <a href="#music">Music</a>
+        <a href="#hello">Say hi</a>
+      </div>
+    </div>
+    <p class="footer-fine">
+      <span>&copy; 2026 Janicah. Seventeen and already iconic, allegedly.</span>
+      <span>Photography via Wikimedia Commons &amp; Unsplash. Built with too much opinion.</span>
+    </p>
+  </div>
+</footer>
+
+<!-- Garden hint -->
+<div class="garden-hint" id="gardenHint">
+  <span class="dot"></span>
+  <span>Psst &mdash; click anything that moves. Incidents: <b id="incidents">0</b></span>
+</div>
+
+<!-- Critters get injected here -->
+<div class="critter-layer" id="critterLayer" aria-hidden="true"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- Header scroll state ---------- */
+  var header = document.getElementById('siteHeader');
+  function onScroll(){
+    if (window.scrollY > 30) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ---------- Snowfall ---------- */
+  var snowLayer = document.getElementById('snowfall');
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (snowLayer && !reducedMotion){
+    for (var s = 0; s < 28; s++){
+      var flake = document.createElement('i');
+      var fsize = (Math.random() * 3.2 + 1.6).toFixed(1);
+      flake.style.left = (Math.random() * 100).toFixed(2) + '%';
+      flake.style.width = fsize + 'px';
+      flake.style.height = fsize + 'px';
+      flake.style.opacity = (Math.random() * 0.45 + 0.35).toFixed(2);
+      flake.style.animationDuration = (Math.random() * 14 + 10).toFixed(1) + 's';
+      flake.style.animationDelay = '-' + (Math.random() * 22).toFixed(1) + 's';
+      flake.style.setProperty('--drift', (Math.random() * 90 - 45).toFixed(0) + 'px');
+      snowLayer.appendChild(flake);
+    }
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12, rootMargin: '0px 0px -40px 0px'});
+    revealEls.forEach(function(el, i){
+      el.style.transitionDelay = (Math.min(i % 4, 3) * 70) + 'ms';
+      io.observe(el);
+    });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- Compliment generator ---------- */
+  var compliments = [
+    'You have excellent taste in websites. Truly impeccable.',
+    'Your handwriting is probably nicer than my signature. Don\u2019t fact-check that.',
+    'You laugh at your own jokes. That\u2019s confidence, not a red flag.',
+    'You\u2019d survive a horror game because you\u2019d argue with the monster.',
+    'Your playlist is better than most people\u2019s personalities.',
+    'You look like someone who returns the shopping cart. Respect.',
+    'You have the energy of someone who actually reads the menu.',
+    'Somewhere, a thrift store just put aside its best piece for you.',
+    'You\u2019re the reason at least one group chat stays funny.',
+    'Your future is bright. Slightly blinding, honestly. Wear sunglasses.'
+  ];
+  var complimentBtn = document.getElementById('complimentBtn');
+  var complimentOut = document.getElementById('complimentOut');
+  var lastCompliment = -1;
+  if (complimentBtn && complimentOut){
+    complimentBtn.addEventListener('click', function(){
+      var idx = lastCompliment;
+      while (idx === lastCompliment){
+        idx = Math.floor(Math.random() * compliments.length);
+      }
+      lastCompliment = idx;
+      complimentOut.classList.add('swap');
+      setTimeout(function(){
+        complimentOut.textContent = '\u201C' + compliments[idx] + '\u201D';
+        complimentOut.classList.remove('swap');
+      }, 240);
+    });
+  }
+
+  /* ---------- Quip bubbles ---------- */
+  var bubbles = [];
+  function say(x, y, text){
+    var b = document.createElement('div');
+    b.className = 'quip-bubble';
+    b.textContent = text;
+    document.body.appendChild(b);
+    var w = Math.min(270, Math.max(170, text.length * 9.5 + 44));
+    var left = Math.min(Math.max(12, x - w / 2), window.innerWidth - w - 12);
+    var top = Math.min(Math.max(72, y - 74), window.innerHeight - 120);
+    b.style.left = left + 'px';
+    b.style.top = top + 'px';
+    b.style.maxWidth = w + 'px';
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){ b.classList.add('show'); });
+    });
+    bubbles.push(b);
+    while (bubbles.length > 3){
+      var old = bubbles.shift();
+      if (old && old.parentNode) old.parentNode.removeChild(old);
+    }
+    setTimeout(function(){
+      b.classList.remove('show');
+      setTimeout(function(){
+        if (b.parentNode) b.parentNode.removeChild(b);
+        var i = bubbles.indexOf(b);
+        if (i > -1) bubbles.splice(i, 1);
+      }, 260);
+    }, 2400);
+  }
+
+  /* ---------- Incident counter ---------- */
+  var incidents = 0;
+  var incidentEl = document.getElementById('incidents');
+  var hintEl = document.getElementById('gardenHint');
+  var milestones = {
+    5: 'Five incidents. The frost is keeping a file.',
+    10: 'Ten incidents. The cardinals have retained counsel.',
+    20: 'Twenty. At this point you\u2019re the villain of the winter garden.',
+    40: 'Forty. The snowmen are drafting a restraining order.'
+  };
+  function bumpIncident(x, y){
+    incidents++;
+    if (incidentEl) incidentEl.textContent = String(incidents);
+    if (milestones[incidents]){
+      setTimeout(function(){ say(x, y, milestones[incidents]); }, 420);
+    }
+  }
+
+  /* ---------- Interactive cassette ---------- */
+  var musicCard = document.querySelector('.music-card');
+  var cassetteBtn = document.getElementById('cassetteBtn');
+  var tapeStatus = document.getElementById('tapeStatus');
+  var tapeHint = document.getElementById('tapeHint');
+  if (musicCard && cassetteBtn){
+    var tapeLines = [
+      'Side A: fog, feelings, and one very dramatic piano.',
+      'Careful \u2014 limited-edition pressing.',
+      'Paused. The fog will wait.'
+    ];
+    cassetteBtn.addEventListener('click', function(){
+      var playing = musicCard.classList.toggle('is-playing');
+      cassetteBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      cassetteBtn.setAttribute('aria-label', playing ? 'Pause the cassette' : 'Play the cassette');
+      if (tapeStatus) tapeStatus.textContent = playing ? 'Side A \u00B7 playing' : 'Side A \u00B7 paused';
+      if (tapeHint) tapeHint.textContent = playing ? 'Click the tape to pause' : 'Click the tape to play';
+      var r = cassetteBtn.getBoundingClientRect();
+      var line = playing ? tapeLines[Math.floor(Math.random() * 2)] : tapeLines[2];
+      say(r.left + r.width / 2, r.top + 14, line);
+    });
+  }
+
+  /* ---------- Static rose buttons ---------- */
+  document.querySelectorAll('.rose-btn').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var lines = (btn.getAttribute('data-quips') || 'Ouch.').split('|');
+      say(e.clientX, e.clientY, lines[Math.floor(Math.random() * lines.length)]);
+      bumpIncident(e.clientX, e.clientY);
+    });
+  });
+
+  /* ---------- Garden critters ---------- */
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var layer = document.getElementById('critterLayer');
+  if (!reduced && layer) startGarden();
+
+  function startGarden(){
+    var QUIPS = {
+      butterfly: [
+        'Rude. I was mid-drift.',
+        'You poked a snow crystal. Bold.',
+        'Fine. I\u2019ll frost somewhere else.',
+        'Personal space, sweetie. I\u2019m delicate.',
+        'Touch me again and it\u2019s a white Christmas. For your enemies.'
+      ],
+      bee: [
+        'Hey! That\u2019s my good winter coat.',
+        'I\u2019m with the carolers. We don\u2019t do clicks.',
+        'One more click and you\u2019re on the naughty list.',
+        'Busy. Important. Cardinal business.',
+        'Sir, this is a bird feeder, not a petting zoo.'
+      ],
+      dragonfly: [
+        'Hey! I\u2019m basically a helicopter with feelings.',
+        'Dragonfly, not drag-and-drop.',
+        'I was going somewhere with that.',
+        'I have four wings and zero patience.'
+      ],
+      petal: [
+        'That snowflake had a family.',
+        'Falling with dignity, thanks.',
+        'You just un-wintered me.',
+        'Rude. I was being decorative.',
+        'It\u2019s called \u201Cfalling gracefully.\u201D Look it up.'
+      ]
+    };
+
+    var SVG = {
+      butterfly:
+        '<div class="c-inner"><svg viewBox="0 0 60 60" role="presentation">' +
+        '<g fill="none" stroke="#F4FAFF" stroke-width="2.2" stroke-linecap="round">' +
+        '<g transform="rotate(0 30 30)"><path d="M30 30 V7 M30 13 L25.5 7.5 M30 13 L34.5 7.5"/></g>' +
+        '<g transform="rotate(60 30 30)"><path d="M30 30 V7 M30 13 L25.5 7.5 M30 13 L34.5 7.5"/></g>' +
+        '<g transform="rotate(120 30 30)"><path d="M30 30 V7 M30 13 L25.5 7.5 M30 13 L34.5 7.5"/></g>' +
+        '<g transform="rotate(180 30 30)"><path d="M30 30 V7 M30 13 L25.5 7.5 M30 13 L34.5 7.5"/></g>' +
+        '<g transform="rotate(240 30 30)"><path d="M30 30 V7 M30 13 L25.5 7.5 M30 13 L34.5 7.5"/></g>' +
+        '<g transform="rotate(300 30 30)"><path d="M30 30 V7 M30 13 L25.5 7.5 M30 13 L34.5 7.5"/></g>' +
+        '</g>' +
+        '<circle cx="30" cy="30" r="5" fill="#FFFFFF"/>' +
+        '<circle cx="30" cy="30" r="2.2" fill="#BFD9EE"/>' +
+        '</svg></div>',
+      bee:
+        '<div class="c-inner"><svg class="cardinal" viewBox="0 0 64 60" role="presentation">' +
+        '<path d="M20 38 C12 42 6 50 4 56 C12 54 20 50 27 42 Z" fill="#7E1526"/>' +
+        '<g class="wing"><path d="M32 28 C24 12 12 8 8 16 C10 24 19 31 32 34 Z" fill="#A61E33"/></g>' +
+        '<g class="wing"><path d="M36 28 C44 12 56 8 60 16 C58 24 49 31 36 34 Z" fill="#8A1729"/></g>' +
+        '<ellipse cx="32" cy="35" rx="15" ry="11.5" fill="#C92B41"/>' +
+        '<path d="M27 24 C27 16 31 9 36 6 C38 12 37 19 33 25 Z" fill="#C92B41"/>' +
+        '<circle cx="43" cy="26" r="8.5" fill="#C92B41"/>' +
+        '<path d="M50 24 L60 27 L50 30 Z" fill="#E3A13C"/>' +
+        '<circle cx="45.5" cy="24" r="1.8" fill="#1E1513"/>' +
+        '<path d="M25 37 C31 42 39 42 45 37" stroke="#8A1729" stroke-width="1.6" fill="none" opacity=".7"/>' +
+        '<path d="M30 45 C31 48 34 49 37 47" stroke="#8A1729" stroke-width="1.6" fill="none" opacity=".6"/>' +
+        '</svg></div>',
+      dragonfly:
+        '<div class="c-inner"><svg class="dfly" viewBox="0 0 80 64" role="presentation">' +
+        '<g class="dw"><ellipse cx="40" cy="22" rx="17" ry="6" fill="#FBF6EE" opacity=".62" transform="rotate(-10 40 22)"/></g>' +
+        '<g class="dw"><ellipse cx="40" cy="24" rx="17" ry="6" fill="#FBF6EE" opacity=".46" transform="rotate(12 40 24)"/></g>' +
+        '<ellipse cx="40" cy="32" rx="4" ry="5" fill="#4A1220"/>' +
+        '<rect x="38" y="35" width="4" height="24" rx="2" fill="#6E1F2E"/>' +
+        '<rect x="39.3" y="36" width="1.4" height="18" rx=".7" fill="#C98B93" opacity=".7"/>' +
+        '<circle cx="36.5" cy="29" r="1.8" fill="#2A1E1B"/><circle cx="43.5" cy="29" r="1.8" fill="#2A1E1B"/>' +
+        '</svg></div>',
+      petal:
+        '<div class="c-inner"><svg viewBox="0 0 30 30" role="presentation">' +
+        '<g fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round">' +
+        '<path d="M15 2.5 V27.5 M4.2 8.8 L25.8 21.2 M25.8 8.8 L4.2 21.2"/>' +
+        '<path d="M15 7 L12 4.5 M15 7 L18 4.5 M15 23 L12 25.5 M15 23 L18 25.5" stroke-width="1.2"/>' +
+        '</g><circle cx="15" cy="15" r="2.6" fill="#FFFFFF"/>' +
+        '</svg></div>'
+    };
+
+    var SIZES = { butterfly: 46, bee: 46, dragonfly: 54, petal: 18 };
+    var critters = [];
+
+    function rand(min, max){ return min + Math.random() * (max - min); }
+    function pick(arr){ return arr[Math.floor(Math.random() * arr.length)]; }
+
+    function makeCritter(type){
+      var size = SIZES[type];
+      var el = document.createElement('div');
+      el.className = 'critter ' + type;
+      el.style.width = size + 'px';
+      el.style.height = size + 'px';
+      el.innerHTML = SVG[type];
+      layer.appendChild(el);
+
+      var c = {
+        el: el, type: type, size: size,
+        x: rand(40, Math.max(60, window.innerWidth - 40)),
+        y: type === 'petal' ? rand(-80, window.innerHeight) : rand(90, Math.max(140, window.innerHeight - 90)),
+        vx: 0, vy: 0, phase: rand(0, Math.PI * 2), spin: 0, boost: 0, dir: 1, ang: 0
+      };
+
+      if (type === 'petal'){
+        c.vx = rand(-14, 14);
+        c.vy = rand(26, 52);
+        c.spin = rand(-70, 70);
+        c.rot = rand(0, 360);
+      } else if (type === 'butterfly'){
+        c.vx = rand(34, 58) * (Math.random() < .5 ? -1 : 1);
+        c.vy = rand(-16, 16);
+        c.base = Math.abs(c.vx);
+      } else if (type === 'bee'){
+        c.vx = rand(62, 92) * (Math.random() < .5 ? -1 : 1);
+        c.vy = rand(-30, 30);
+        c.base = Math.abs(c.vx);
+      } else {
+        c.vx = rand(76, 108) * (Math.random() < .5 ? -1 : 1);
+        c.vy = rand(-24, 24);
+        c.base = Math.abs(c.vx);
+      }
+
+      el.addEventListener('click', function(e){
+        e.stopPropagation();
+        say(e.clientX, e.clientY, pick(QUIPS[type]));
+        bumpIncident(e.clientX, e.clientY);
+        react(c, e.clientX, e.clientY);
+      });
+
+      critters.push(c);
+      return c;
+    }
+
+    function react(c, cx, cy){
+      c.el.classList.remove('react');
+      void c.el.offsetWidth;
+      c.el.classList.add('react');
+      setTimeout(function(){ c.el.classList.remove('react'); }, 680);
+
+      if (c.type === 'petal'){
+        c.el.classList.add('poof');
+        setTimeout(function(){
+          c.el.classList.remove('poof');
+          c.y = rand(-120, -20);
+          c.x = rand(30, Math.max(40, window.innerWidth - 30));
+          c.vy = rand(26, 52);
+          c.vx = rand(-14, 14);
+        }, 520);
+        return;
+      }
+
+      var dx = c.x - cx;
+      var dy = c.y - cy;
+      var len = Math.hypot(dx, dy) || 1;
+      var speed = c.base * 2.6;
+      c.vx = (dx / len) * speed;
+      c.vy = (dy / len) * speed;
+      c.boost = 1;
+    }
+
+    function place(c){
+      if (c.type === 'petal'){
+        c.el.style.transform = 'translate3d(' + (c.x - c.size / 2) + 'px,' + (c.y - c.size / 2) + 'px,0) rotate(' + c.rot + 'deg)';
+      } else {
+        c.el.style.transform = 'translate3d(' + (c.x - c.size / 2) + 'px,' + (c.y - c.size / 2) + 'px,0) rotate(' + c.ang + 'deg) scaleX(' + c.dir + ')';
+      }
+    }
+
+    var counts = window.innerWidth < 640
+      ? { butterfly: 2, bee: 1, dragonfly: 0, petal: 6 }
+      : { butterfly: 3, bee: 2, dragonfly: 0, petal: 9 };
+
+    Object.keys(counts).forEach(function(type){
+      for (var i = 0; i < counts[type]; i++) makeCritter(type);
+    });
+
+    var last = performance.now();
+    var t = 0;
+
+    function frame(now){
+      var dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      t += dt;
+      var W = window.innerWidth, H = window.innerHeight;
+
+      for (var i = 0; i < critters.length; i++){
+        var c = critters[i];
+        if (c.type === 'petal'){
+          c.y += c.vy * dt * (1 + c.boost * 1.5);
+          c.x += (c.vx + Math.sin(t * 0.9 + c.phase) * 20) * dt;
+          c.rot += c.spin * dt * (1 + c.boost);
+          if (c.boost > 0) c.boost = Math.max(0, c.boost - dt / 0.8);
+          if (c.y > H + 40){
+            c.y = -30;
+            c.x = rand(20, Math.max(30, W - 20));
+            c.vy = rand(26, 52);
+            c.vx = rand(-14, 14);
+          }
+          if (c.x < 8 || c.x > W - 8) c.vx *= -1;
+        } else {
+          var mult = 1 + c.boost * 2.2;
+          c.x += (c.vx * mult + Math.cos(t * 1.35 + c.phase) * 14) * dt;
+          c.y += (c.vy * mult + Math.sin(t * 1.8 + c.phase * 1.3) * 12) * dt;
+          if (c.boost > 0) c.boost = Math.max(0, c.boost - dt / 0.85);
+          var m = 16;
+          if (c.x < m){ c.x = m; c.vx = Math.abs(c.vx); }
+          if (c.x > W - m){ c.x = W - m; c.vx = -Math.abs(c.vx); }
+          if (c.y < m){ c.y = m; c.vy = Math.abs(c.vy); }
+          if (c.y > H - m){ c.y = H - m; c.vy = -Math.abs(c.vy); }
+          c.dir = c.vx >= 0 ? 1 : -1;
+          c.ang = Math.atan2(c.vy, Math.abs(c.vx)) * 57.2958 * 0.55;
+          if (c.type === 'dragonfly') c.ang = Math.max(-10, Math.min(10, c.ang));
+        }
+        place(c);
+      }
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+
+    var hintHidden = false;
+    window.addEventListener('pointerdown', function(){
+      if (!hintHidden && hintEl){
+        hintHidden = true;
+        setTimeout(function(){ hintEl.classList.add('hide'); }, 5000);
+      }
+    }, {passive: true});
+  }
+})();
+</script>
+</body>
+</html>
